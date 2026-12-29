@@ -1,70 +1,131 @@
-# CIPHER-32 — Pocket Cyber Console
+<div align="center">
+
+# 🔐 CIPHER-32
+
+### Pocket Cyber Console
 
 ![CIPHER-32](assets/cover.jpg)
 
-A defensive Wi-Fi security scanner running on a single **ESP32-WROOM-32**. No extra modules, no wiring. The ESP32 creates its own hotspot and serves a dark cinematic dashboard straight to a phone or laptop browser.
+```text
+$ ./cipher32 --scan wifi
+[+] hotspot up        : CIPHER-32
+[+] console           : http://192.168.4.1
+[+] radio mode        : AP + STA
+[+] status            : listening...
+```
 
-## Features
+**Defensive Wi-Fi reconnaissance on a single ESP32.**
+No extra modules. No wiring. No laptop tools.
+The chip broadcasts its own hotspot and serves the console straight to your phone.
 
-- **Wi-Fi scan** — SSID, signal strength (RSSI), channel, security type, BSSID/MAC
-- **Risk classification**
-  - `SAFE` — WPA2 / WPA3
-  - `CAUTION` — WPA
-  - `RISKY` — Open / WEP
-- **Same-name warning** — flags an SSID broadcast by multiple routers (possible rogue / fake AP)
-- **Channel congestion chart** — see which 2.4 GHz channels are crowded
-- **Live status** — connected devices, uptime, free memory, chip, CPU, MAC
-- **LED control** — onboard LED ON / OFF / BLINK from the dashboard
-- **Live event logs**
-- **CSV report export** — download the scan as a security report
+</div>
 
-## How It Works
+---
 
-1. Power the ESP32 (USB).
-2. Join the hotspot **`CIPHER-32`** (password: `cipher32`).
-3. Open **`http://192.168.4.1`** in a browser.
-4. Tap **Scan Wi-Fi**, review the SAFE / CAUTION / RISKY cards, download the report.
+## `> threat_surface`
 
-The radio runs in **AP + STA mode**, so the hotspot and the scanner operate at the same time.
+Most networks fail before the first packet is even inspected:
 
-## Tech Stack
+- **Rogue / evil-twin APs** — same SSID, different BSSID, waiting for a careless join
+- **Legacy encryption** — WPA, WEP and open networks still broadcasting in the wild
+- **Channel interference** — crowded 2.4 GHz spectrum killing throughput
+- **Zero telemetry** — no visibility into what is actually around you
 
-| Layer | Technology |
+CIPHER-32 maps that surface in seconds.
+
+## `> capabilities`
+
+| Module | Function |
 |---|---|
-| Hardware | ESP32-WROOM-32 DevKit |
-| Firmware | Arduino C/C++ (`WiFi.h`, `WebServer.h`) |
-| Dashboard | HTML / CSS / JavaScript served from the ESP32 |
-| Report | CSV export |
+| **Wi-Fi recon** | SSID · RSSI · channel · security · BSSID/MAC |
+| **Risk engine** | `SAFE` / `CAUTION` / `RISKY` verdict per network |
+| **Rogue-AP warning** | Same SSID on multiple BSSIDs = flagged |
+| **Channel chart** | 2.4 GHz congestion at a glance |
+| **Live telemetry** | Clients · uptime · free heap · chip · CPU · MAC |
+| **LED control** | Onboard LED `ON` / `OFF` / `BLINK` from the console |
+| **Event log** | Live session log inside the dashboard |
+| **Report export** | One-tap CSV security report |
 
-## Setup
+## `> risk_engine`
+
+```text
+WPA2 / WPA3   ->  [ SAFE    ]  modern encryption
+WPA           ->  [ CAUTION ]  legacy, upgrade advised
+OPEN / WEP    ->  [ RISKY   ]  exposed, do not trust
+same SSID xN  ->  [ WARNING ]  possible rogue / fake AP
+```
+
+## `> deploy`
+
+```text
+[1] power the ESP32 over USB
+[2] join hotspot      : CIPHER-32   /   cipher32
+[3] open console      : http://192.168.4.1
+[4] run scan          : [ Scan Wi-Fi ]
+[5] export evidence   : [ Download Report ]
+```
+
+Radio runs in **AP + STA mode** — hotspot and scanner operate simultaneously on one chip.
+
+## `> stack`
+
+```text
+hardware   : ESP32-WROOM-32 DevKit
+firmware   : Arduino C/C++  (WiFi.h + WebServer.h)
+console    : HTML / CSS / JavaScript, served from flash
+export     : CSV
+libraries  : none external — built-in ESP32 core only
+```
+
+## `> build`
 
 1. Arduino IDE → Board: **ESP32 Dev Module**
 2. Open `cipher32-lite.ino`
 3. Select the ESP32 COM port → **Upload**
-4. Serial Monitor baud: `115200`
+4. Serial Monitor: `115200` baud
 
-No extra libraries required. The lite build fits the default flash partition.
+Fits the **default flash partition**. No configuration changes.
 
-## Live Test
+## `> live_validation`
 
-- Dashboard and LED control confirmed working on phone.
-- Scan detected **5–6 nearby networks**.
-- A WPA network was correctly flagged **CAUTION**.
+```text
+[+] console reachable on phone        : OK
+[+] LED control                       : OK
+[+] networks detected                 : 5-6
+[+] WPA network verdict               : CAUTION  (correct)
+```
 
-## Engineering Note
+## `> engineering_notes`
 
-A combined Wi-Fi + Bluetooth build reached **129% of the default flash partition**. The shipped version is a lean Wi-Fi-only build that fits the default partition without configuration changes.
+A combined Wi-Fi + Bluetooth build hit **129% of the default flash partition**.
+Shipped build is a lean Wi-Fi-only firmware that fits the default partition
+with zero configuration changes. Constraint accepted, scope defended.
 
-## Roadmap
+## `> roadmap`
 
-- Bluetooth scanner on a larger partition scheme
-- Deauth-attack **detection** alerts
-- Scheduled scans with history
+- [ ] Bluetooth scanner on a larger partition scheme
+- [ ] Deauth-attack **detection** alerts
+- [ ] Scheduled scans with history
 
-## Scope
+## `> scope`
 
-Defensive awareness tool for your own lab/home network. It does **not** attack, jam, deauth, or capture passwords.
+```text
+mode : DEFENSIVE ONLY
+```
 
-## Docs
+Built for awareness on your own lab/home network.
+No deauth. No jamming. No password capture. Just visibility.
+
+## `> docs`
 
 - [Project file (PDF)](docs/CIPHER-32-Project-File.pdf)
+
+---
+
+<div align="center">
+
+```text
+CIPHER-32 :: see the spectrum before you trust it
+```
+
+</div>
